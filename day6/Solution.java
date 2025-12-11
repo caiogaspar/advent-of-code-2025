@@ -7,9 +7,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.lang.Character;
-import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.util.concurrent.atomic.AtomicInteger;
 
 public class Solution {
     
@@ -24,7 +22,6 @@ public class Solution {
             StringBuilder sb = new StringBuilder();
 
             int line = 0;
-            int position = 0;
 
             List<Integer> currentList = new ArrayList<Integer>();
             List<Character> operators = new ArrayList<Character>();
@@ -37,7 +34,6 @@ public class Solution {
                         int currentNumber = Integer.parseInt(sb.toString());
                         currentList.add(currentNumber);
                         sb.setLength(0);
-                        position++;
                     }
                     list.add(currentList);
                     currentList = new ArrayList<Integer>();
@@ -46,11 +42,9 @@ public class Solution {
 
                 if (ch == ' ') {
                     if (!sb.isEmpty()) {
-                        //System.out.println("Current sb: " + sb.toString());
                         int currentNumber = Integer.parseInt(sb.toString());
                         currentList.add(currentNumber);
                         sb.setLength(0);
-                        position++;
                     }
                     continue;
                 }
@@ -62,12 +56,6 @@ public class Solution {
                 sb.append(ch);
 
             }
-
-            // System.out.println("Arrays");
-            // System.out.println(currentList);
-
-            // System.out.println("Operators");
-            // System.out.println(operators);
 
             BigInteger currentSum = BigInteger.valueOf(0);
 
@@ -107,7 +95,7 @@ public class Solution {
             System.out.println("Final sum: " + currentSum.toString());
             
         } catch (IOException e) {
-            System.err.println("Erro ao abrir o arquivo: " + e.getMessage());
+            System.err.println("Error opening file: " + e.getMessage());
         }
     }
     
